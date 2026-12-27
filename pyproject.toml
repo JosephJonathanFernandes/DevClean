@@ -120,6 +120,6 @@ warn_unused_ignores = true
 strict_equality = true
 
 [[tool.mypy.overrides]]
-# tomllib is stdlib only on Python 3.11+; the project still supports 3.10.
-module = ["tomllib"]
+# tomllib is stdlib only on Python 3.11+; tomli is the 3.10 backport.
+module = ["tomllib", "tomli"]
 ignore_missing_imports = true
