@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from devclean.infrastructure.filesystem.size import (
@@ -46,6 +47,9 @@ def test_size_cache_invalidated_when_directory_changes(tmp_path: Path):
     assert calculate_directory_size(root, lambda: False, cache=cache) == 150
 
     (root / "c.bin").write_bytes(b"c" * 25)
+    # Bump mtime explicitly so Windows NTFS timer granularity (~15ms) cannot leave st_mtime_ns unchanged
+    st = root.stat()
+    os.utime(root, (st.st_atime + 2, st.st_mtime + 2))
 
     # mtime changed, so the cached entry is stale and the size is recomputed
     assert cache.get(root) is None
