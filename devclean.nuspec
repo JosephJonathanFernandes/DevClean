@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>devclean</id>
-    <version>1.0.0</version>
+    <version>1.2.0</version>
     <title>DevClean</title>
     <authors>Joseph Jonathan Fernandes</authors>
     <owners>Joseph Jonathan Fernandes</owners>
@@ -21,7 +21,7 @@
       (Python caches, node_modules, Docker images, WSL disks, etc.) and offers
       explainable, safe recommendations with rollback support.
     </description>
-    <releaseNotes>Initial Chocolatey release of DevClean 1.0.0.</releaseNotes>
+    <releaseNotes>DevClean 1.2.0: standalone cross-platform binaries, reversible duplicate-file rollback, deduplicated cache detection, and safety guarantee tests.</releaseNotes>
     <dependencies>
       <!-- Python 3.10+ is required to run DevClean. -->
       <dependency id="python3" version="[3.10,)" />

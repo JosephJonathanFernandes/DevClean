@@ -1,43 +1,24 @@
 class Devclean < Formula
-  desc "Intelligent storage auditor for developer machines"
+  desc "Filesystem-first storage auditor and transactional cleanup engine"
   homepage "https://github.com/JosephJonathanFernandes/DevClean"
-  url "https://github.com/JosephJonathanFernandes/DevClean/archive/refs/tags/v1.0.0.tar.gz"
-  version "1.0.0"
-  sha256 "REPLACE_WITH_ACTUAL_SHA256"  # run: brew fetch --force devclean
+  version "1.2.0"
   license "MIT"
 
-  depends_on "python@3.10"
-
-  def install
-    # DevClean is a pure-Python package published on PyPI as `devclean-cli`.
-    # Install it into Homebrew's prefix without pulling runtime dependencies
-    # here (they are declared in pyproject.toml and resolved by pip).
-    system "python3", "-m", "pip", "install", "--no-deps", "--prefix=#{prefix}", "."
-
-    # Pip drops console-script entry points (e.g. `devclean`) into prefix/bin;
-    # move them into Homebrew's bin so they are on PATH.
-    bin.install Dir["#{prefix}/bin/*"]
-
-    # Rewrite shebangs so the `devclean` CLI resolves to Homebrew's Python
-    # instead of the system Python.
-    Dir["#{bin}/*"].each do |path|
-      next unless File.file?(path) && File.executable?(path)
-      content = File.read(path)
-      next unless content.start_with?("#!")
-      lines = content.lines
-      lines[0] = "#!/usr/bin/env python3\n"
-      File.write(path, lines.join)
-    end
+  on_macos do
+    url "https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.2.0/devclean-1.2.0-macos-arm64.tar.gz"
+    sha256 "cb504e281371cc2d63f34b0d54a084a5b7262b91412b695488467cf26067b629"
   end
 
-  def caveats
-    <<~EOS
-      DevClean has been installed as a Python package. Run `devclean --help` to get started.
-      Python version required: 3.10+
-    EOS
+  on_linux do
+    url "https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.2.0/devclean-1.2.0-linux-x64.tar.gz"
+    sha256 "5fa4324d1e1ad442e30ba87e74318131fd5954ea5a9c209987d76a5244afcea9"
+  end
+
+  def install
+    bin.install "devclean"
   end
 
   test do
-    system "#{bin}/devclean", "--help"
+    system "#{bin}/devclean", "version"
   end
 end
