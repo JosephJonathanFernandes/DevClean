@@ -49,6 +49,8 @@ jobs:
           echo "## Install"
           echo ""
           echo '```bash'
+          echo "pipx install devclean-cli"
+          echo "# or install the attached wheel directly"
           echo "pipx install ${WHEEL_URL}"
           echo '```'
           echo ""

@@ -50,7 +50,7 @@ class FakeUseCase:
 
 
 def test_version_exposed():
-    assert devclean.__version__ == "1.1.2"
+    assert devclean.__version__ == "1.1.3"
 
 
 def test_build_use_case_returns_scan_use_case():

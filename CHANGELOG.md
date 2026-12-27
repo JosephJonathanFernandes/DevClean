@@ -4,6 +4,13 @@ All notable changes to DevClean will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-12-27
+
+### Changed
+- Published `devclean-cli` 1.1.3 to PyPI and updated README installation instructions to lead with `pipx install devclean-cli` and `uvx --from devclean-cli devclean scan`.
+- Converted README image and documentation links to absolute GitHub URLs so they render properly on both GitHub and PyPI.
+- Updated GitHub Release notes template to show `pipx install devclean-cli` alongside the direct wheel URL.
+
 ## [1.1.2] - 2026-12-27
 
 ### Fixed

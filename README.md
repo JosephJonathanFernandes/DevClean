@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/JosephJonathanFernandes/DevClean/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephJonathanFernandes/DevClean/actions)
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/JosephJonathanFernandes/DevClean/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/v/release/JosephJonathanFernandes/DevClean)](https://github.com/JosephJonathanFernandes/DevClean/releases)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![MyPy](https://img.shields.io/badge/mypy-checked-blue)](http://mypy-lang.org/)
@@ -11,18 +11,21 @@
 
 It helps you discover gigabytes of forgotten artifacts—like massive Python virtual environments, unreferenced Docker images, or stale `node_modules`—and offers explainable, safe recommendations on what to clean up.
 
-![DevClean Demo](docs/assets/demo.gif)
+![DevClean Demo](https://raw.githubusercontent.com/JosephJonathanFernandes/DevClean/main/docs/assets/demo.gif)
 
 *Sample data captured against an isolated synthetic test fixture (no real user paths).*
 
 ## Installation
 
 ```bash
-# Install the latest release wheel with pipx
-pipx install https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.1.2/devclean_cli-1.1.2-py3-none-any.whl
+# Recommended: isolated CLI install via pipx
+pipx install devclean-cli
 
-# Or install directly from GitHub
-pipx install git+https://github.com/JosephJonathanFernandes/DevClean.git
+# Or run without installing via uv
+uvx --from devclean-cli devclean scan
+
+# Or install from the GitHub release wheel
+pipx install https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.1.3/devclean_cli-1.1.3-py3-none-any.whl
 
 devclean --help
 ```
@@ -50,7 +53,7 @@ graph TD
 ## Safety & Privacy Guarantees
 DevClean is designed for environments where a wrong deletion could ruin a developer's day, and where absolute privacy is non-negotiable.
 
-- **Zero Telemetry**: No analytics, no tracking, and no external API calls during built-in analysis. See our strict [PRIVACY.md](PRIVACY.md) policy.
+- **Zero Telemetry**: No analytics, no tracking, and no external API calls during built-in analysis. See our strict [PRIVACY.md](https://github.com/JosephJonathanFernandes/DevClean/blob/main/PRIVACY.md) policy.
 - **Dry-Run by Default**: Scanning (`devclean scan`) is strictly read-only and never alters your filesystem.
 - **Transactional Execution**: The engine creates an immutable `CleanupPlan` that previews the exact bytes to be freed before making any destructive calls.
 - **Explainable rules**: Every recommendation explicitly tells you *why* an artifact is considered stale or safe to remove.
@@ -95,13 +98,13 @@ DevClean is designed for environments where a wrong deletion could ruin a develo
 *Sample data captured against an isolated synthetic test fixture (no real user paths).*
 
 ### Scan Summary
-![DevClean Scan Summary](docs/assets/scan-summary.png)
+![DevClean Scan Summary](https://raw.githubusercontent.com/JosephJonathanFernandes/DevClean/main/docs/assets/scan-summary.png)
 
 ### Cleanup Preview & Safety Guarantee
-![DevClean Cleanup Preview](docs/assets/cleanup-preview.png)
+![DevClean Cleanup Preview](https://raw.githubusercontent.com/JosephJonathanFernandes/DevClean/main/docs/assets/cleanup-preview.png)
 
 ### Interactive HTML Treemap Report
-![DevClean HTML Treemap Report](docs/assets/html-report.png)
+![DevClean HTML Treemap Report](https://raw.githubusercontent.com/JosephJonathanFernandes/DevClean/main/docs/assets/html-report.png)
 
 ## Usage Workflows
 
@@ -191,9 +194,9 @@ devclean history --limit 5
 ```
 
 ## Documentation
-- [Security Policy](SECURITY.md)
-- [API Stability Guarantees](docs/api_stability.md)
-- [Performance Benchmarks](docs/performance.md)
+- [Security Policy](https://github.com/JosephJonathanFernandes/DevClean/blob/main/SECURITY.md)
+- [API Stability Guarantees](https://github.com/JosephJonathanFernandes/DevClean/blob/main/docs/api_stability.md)
+- [Performance Benchmarks](https://github.com/JosephJonathanFernandes/DevClean/blob/main/docs/performance.md)
 
 ## Development
 
