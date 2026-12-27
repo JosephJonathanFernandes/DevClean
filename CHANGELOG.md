@@ -4,6 +4,21 @@ All notable changes to DevClean will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-27
+
+### Fixed
+- Added `DeleteFileExecutor` so duplicate-file deletions move files into `~/.devclean/trash/` and record rollback entries (`ARCHIVE_AND_RESTORE`) instead of failing or claiming no rollback is available.
+- Deduplicated resolved candidate paths in `GoModuleCacheDetector`, `NPMCacheDetector`, `PNPMStoreDetector`, and `YarnCacheDetector`, and labeled Go caches separately (`Go module cache` vs `Go build cache`).
+- Aligned the pip cache description (`Python cache (pip)`) between `scan` and `cleanup --preview`.
+- Fixed `test_size_cache_invalidated_when_directory_changes` NTFS timer flakiness on Windows.
+- Fixed D3 treemap SVG `translate(...)` transform in `html_report.py`.
+
+### Added
+- Dedicated Safety Guarantee unit tests verifying installed Python packages, virtual environments, Chrome profiles, and user documents are never deleted under any built-in policy.
+- `SECURITY.md` with vulnerability/unsafe-deletion reporting guidance.
+- Enforced `--cov-fail-under=80` coverage floor in pytest configuration.
+- Fixture captions on README demo GIF and screenshots.
+
 ## [1.1.1] - 2026-12-27
 
 ### Fixed

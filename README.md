@@ -13,11 +13,13 @@ It helps you discover gigabytes of forgotten artifacts—like massive Python vir
 
 ![DevClean Demo](docs/assets/demo.gif)
 
+*Sample data captured against an isolated synthetic test fixture (no real user paths).*
+
 ## Installation
 
 ```bash
 # Install the latest release wheel with pipx
-pipx install https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.1.1/devclean_cli-1.1.1-py3-none-any.whl
+pipx install https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.1.2/devclean_cli-1.1.2-py3-none-any.whl
 
 # Or install directly from GitHub
 pipx install git+https://github.com/JosephJonathanFernandes/DevClean.git
@@ -89,6 +91,8 @@ DevClean is designed for environments where a wrong deletion could ruin a develo
 | **Toolchain** | Go module cache, Rust cargo, .NET NuGet, JetBrains caches |
 
 ## Screenshots
+
+*Sample data captured against an isolated synthetic test fixture (no real user paths).*
 
 ### Scan Summary
 ![DevClean Scan Summary](docs/assets/scan-summary.png)
@@ -187,6 +191,7 @@ devclean history --limit 5
 ```
 
 ## Documentation
+- [Security Policy](SECURITY.md)
 - [API Stability Guarantees](docs/api_stability.md)
 - [Performance Benchmarks](docs/performance.md)
 

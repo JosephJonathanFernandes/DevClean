@@ -73,6 +73,18 @@ def test_go_module_cache_detected(context: ScanContext, tmp_path: Path):
     path = _populate(tmp_path / "go" / "pkg" / "mod")
     items = list(GoModuleCacheDetector().detect(context))
     assert [i.path for i in items] == [path]
+    assert items[0].description == "Go module cache"
+
+
+def test_go_module_cache_deduplicates_gopath(context: ScanContext, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    path = _populate(tmp_path / "go" / "pkg" / "mod")
+    monkeypatch.setattr(
+        context.services.env,
+        "get",
+        lambda key, default=None: str(tmp_path / "go") if key == "GOPATH" else default,
+    )
+    items = list(GoModuleCacheDetector().detect(context))
+    assert [i.path for i in items] == [path]
 
 
 def test_go_module_cache_permission_error(context: ScanContext, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

@@ -4,7 +4,11 @@ from pathlib import Path
 from devclean.domain.entities.cleanup_plan import CleanupPlan
 from devclean.domain.entities.cleanup_result import CleanupExecutionReport, CleanupResult, ValidationReport
 from devclean.domain.enums.cleanup import CleanupMode, CleanupOperation
-from devclean.infrastructure.cleanup.operation_executors import DeleteDirectoryExecutor, OperationExecutor
+from devclean.infrastructure.cleanup.operation_executors import (
+    DeleteDirectoryExecutor,
+    DeleteFileExecutor,
+    OperationExecutor,
+)
 from devclean.infrastructure.logging.audit_logger import ExecutionHistoryLogger
 
 
@@ -40,7 +44,7 @@ class CleanupExecutor:
         self.executors: dict[CleanupOperation, OperationExecutor] = {
             CleanupOperation.DELETE_DIRECTORY: DeleteDirectoryExecutor(trash_root=self.trash_root),
             CleanupOperation.PURGE_CACHE: DeleteDirectoryExecutor(trash_root=self.trash_root),  # fallback for now
-            CleanupOperation.DELETE_FILE: DeleteDirectoryExecutor(trash_root=self.trash_root),  # fallback for now
+            CleanupOperation.DELETE_FILE: DeleteFileExecutor(trash_root=self.trash_root),
         }
 
     def validate(self, plan: CleanupPlan) -> ValidationReport:
@@ -138,7 +142,7 @@ class CleanupExecutor:
         # Collect trash map for rollback support
         trash_map = {}
         for exec_op in self.executors.values():
-            if isinstance(exec_op, DeleteDirectoryExecutor):
+            if isinstance(exec_op, (DeleteDirectoryExecutor, DeleteFileExecutor)):
                 trash_map.update(exec_op.get_trash_map())
 
         # Log the execution history with trash map for rollback

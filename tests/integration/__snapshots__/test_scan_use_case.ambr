@@ -70,7 +70,7 @@
       {
         "category": "python_cache",
         "confidence": "verified",
-        "description": "Pip package download cache",
+        "description": "Python cache (pip)",
         "id": "<UUID>",
         "is_reclaimable": true,
         "last_modified": null,

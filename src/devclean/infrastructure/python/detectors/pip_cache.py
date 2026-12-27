@@ -33,7 +33,7 @@ class PipCacheDetector(Detector):
                     size_bytes=size,
                     category=Category.PYTHON_CACHE,
                     risk_level=RiskLevel.SAFE,
-                    description="Pip package download cache",
+                    description="Python cache (pip)",
                     confidence=ConfidenceLevel.VERIFIED,
                     is_reclaimable=True,
                 )

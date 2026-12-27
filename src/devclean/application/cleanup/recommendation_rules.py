@@ -355,8 +355,9 @@ class DuplicateFileRule(BaseRecommendationRule):
         return Recommendation(
             title=f"Remove duplicate file: {item.path.name}",
             explanation=(f"Identical content already exists at {original}. This copy can be safely deleted."),
-            safety_reason="Original file is preserved; only the duplicate is removed.",
-            rollback=RollbackStrategy.NO_ROLLBACK_AVAILABLE,
+            safety_reason="Original file is preserved; duplicate is moved to trash and can be restored.",
+            rollback=RollbackStrategy.ARCHIVE_AND_RESTORE,
+            rollback_notes="Moved to ~/.devclean/trash/; restore with 'devclean undo'.",
             operation=CleanupOperation.DELETE_FILE,
             files_affected=(item.path,),
         )

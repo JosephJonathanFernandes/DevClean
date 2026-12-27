@@ -69,7 +69,7 @@ def test_scan_json(tmp_path: Path, fake_scan: ScanResult):
     assert result.exit_code == 0
     payload = json.loads(result.stdout)
     assert payload["schema_version"] == "1.0"
-    assert payload["engine_version"] == "1.1.1"
+    assert payload["engine_version"] == "1.1.2"
     assert payload["summary"]["total_items"] == 1
 
 
@@ -282,7 +282,7 @@ def test_config_init_creates_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
 def test_version_commands():
     plain = runner.invoke(main.app, ["version"])
     assert plain.exit_code == 0
-    assert "DevClean 1.1.1" in plain.stdout
+    assert "DevClean 1.1.2" in plain.stdout
 
     verbose = runner.invoke(main.app, ["version", "--verbose"])
     assert verbose.exit_code == 0

@@ -28,12 +28,18 @@ class PNPMStoreDetector(Detector):
         candidates.append(Path.home() / ".local" / "share" / "pnpm" / "store")
         candidates.append(Path.home() / "AppData" / "Local" / "pnpm" / "store")
 
+        seen: set[Path] = set()
         for store_path in candidates:
             if context.cancelled():
                 break
 
             if not store_path.exists() or not store_path.is_dir():
                 continue
+
+            resolved = store_path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
 
             try:
                 size = calculate_directory_size(store_path, context.cancelled)

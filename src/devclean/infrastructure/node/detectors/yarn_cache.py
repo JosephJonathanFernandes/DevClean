@@ -28,12 +28,18 @@ class YarnCacheDetector(Detector):
         candidates.append(Path.home() / ".cache" / "yarn")
         candidates.append(Path.home() / "AppData" / "Local" / "Yarn" / "cache")
 
+        seen: set[Path] = set()
         for cache_path in candidates:
             if context.cancelled():
                 break
 
             if not cache_path.exists() or not cache_path.is_dir():
                 continue
+
+            resolved = cache_path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
 
             try:
                 size = calculate_directory_size(cache_path, context.cancelled)

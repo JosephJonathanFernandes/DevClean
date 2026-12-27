@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devclean-cli"
-version = "1.1.1"
+version = "1.1.2"
 description = "An intelligent storage auditor for developer machines."
 authors = [{ name = "Joseph Jonathan Fernandes" }]
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -89,7 +89,7 @@ layers = [
 ]
 
 [tool.pytest.ini_options]
-addopts = "--cov=src --cov-report=term-missing --cov-report=xml --strict-markers --benchmark-skip"
+addopts = "--cov=src --cov-report=term-missing --cov-report=xml --cov-fail-under=80 --strict-markers --benchmark-skip"
 testpaths = ["tests/unit", "tests/integration"]
 pythonpath = ["src"]
 

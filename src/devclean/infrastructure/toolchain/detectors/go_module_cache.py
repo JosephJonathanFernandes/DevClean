@@ -32,12 +32,20 @@ class GoModuleCacheDetector(Detector):
         candidates.append(home / "Library" / "Caches" / "go-build")  # macOS
         candidates.append(home / "AppData" / "Local" / "go-build")  # Windows
 
+        seen: set[Path] = set()
         for cache_path in candidates:
             if context.cancelled():
                 break
 
             if not cache_path.exists() or not cache_path.is_dir():
                 continue
+
+            resolved = cache_path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+
+            description = "Go module cache" if cache_path.name == "mod" else "Go build cache"
 
             try:
                 size = calculate_directory_size(cache_path, context.cancelled)
@@ -48,7 +56,7 @@ class GoModuleCacheDetector(Detector):
                         size_bytes=size,
                         category=Category.GO_MODULE_CACHE,
                         risk_level=RiskLevel.SAFE,
-                        description="Go module / build cache",
+                        description=description,
                         confidence=ConfidenceLevel.VERIFIED,
                         is_reclaimable=True,
                         metadata={"cache_type": "go"},
