@@ -1,7 +1,7 @@
 # DevClean
 
 [![CI](https://github.com/JosephJonathanFernandes/DevClean/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephJonathanFernandes/DevClean/actions)
-[![Coverage](https://img.shields.io/badge/coverage-83%25-brightgreen)](#)
+[![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/JosephJonathanFernandes/raw/coverage.json)](https://github.com/JosephJonathanFernandes/DevClean/actions)
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/JosephJonathanFernandes/DevClean)](https://github.com/JosephJonathanFernandes/DevClean/releases)
@@ -38,48 +38,29 @@ DevClean is designed for environments where a wrong deletion could ruin a develo
 - **Zero Telemetry**: No analytics, no tracking, and no external API calls during built-in analysis. See our strict [PRIVACY.md](PRIVACY.md) policy.
 - **Dry-Run by Default**: Scanning (`devclean scan`) is strictly read-only and never alters your filesystem.
 - **Transactional Execution**: The engine creates an immutable `CleanupPlan` that previews the exact bytes to be freed before making any destructive calls.
-- **Explainable AI/Logic**: Every recommendation explicitly tells you *why* an artifact is considered stale or safe to remove.
+- **Explainable rules**: Every recommendation explicitly tells you *why* an artifact is considered stale or safe to remove.
 - **Execution History**: The engine maintains a robust, local JSON audit log of every cleanup transaction it performs.
 
 ---
 
-## Why DevClean? (Feature Comparison)
+## Features at a glance
 
-| Feature | DevClean | Generic Cleaners |
-|---------|----------|------------------|
-| **Filesystem-first** | Yes (context-aware logic) | No (regex or path matching) |
-| **Explainable recommendations** | Yes | No |
-| **Transactional cleanup** | Yes | No |
-| **Plugin architecture** | Yes (standard Python entry_points) | Rarely |
-| **Dry-run by default** | Yes | Sometimes |
-| **Audit history** | Yes | No |
-| **Cross-platform** | Yes (Windows, macOS, Linux) | No (usually Windows only) |
-| **Safe rollback / undo** | Yes (trash-based) | No (permanent delete) |
-| **Zero Telemetry Guarantee** | Yes | No |
-| **Node.js support** | Yes (node_modules, npm/pnpm/yarn caches) | No |
-| **Duplicate file detection** | Yes (SHA-256 content hashing) | No |
-| **Parallel scanning** | Yes (ThreadPoolExecutor) | No (sequential) |
-| **Watch mode** | Yes (periodic re-scan with deltas) | No |
-| **HTML treemap report** | Yes (D3.js visualization) | No |
-| **Glob exclude patterns** | Yes (fnmatch support) | No (literal paths only) |
-| **Go / Rust / .NET / JetBrains caches** | Yes | No |
-
----
-
-## Demo & Screenshots
-
-### Release Demo
-![DevClean Demo](docs/assets/demo.gif)
-*(To record your own demo: Run `vhs demo.tape` using the provided configuration).*
-
-### Interactive Discovery & Planning
-![Scan and Progress UI](docs/assets/screenshot_scan.png)
-
-### Recommendation Selection
-![Recommendation Engine](docs/assets/screenshot_recommend.png)
-
-### Detailed Explanations
-![Explain Command](docs/assets/screenshot_explain.png)
+- **Filesystem-first**: context-aware, deterministic, read-only inspection (no third-party CLIs during scans).
+- **Explainable recommendations**: every finding carries its reason, risk level, and rollback strategy.
+- **Transactional cleanup**: immutable plans preview exact bytes before anything is deleted.
+- **Plugin architecture**: analyzers load via standard Python `entry_points`; failures are isolated per analyzer.
+- **Dry-run by default**: `scan` never mutates the filesystem; cleanup requires explicit confirmation or `--yes`.
+- **Audit history**: local JSON log of every cleanup transaction.
+- **Cross-platform**: Windows, macOS, and Linux with OS-appropriate path resolution.
+- **Safe rollback / undo**: items move to `~/.devclean/trash/` and restore with `devclean undo`.
+- **Zero telemetry**: no analytics, tracking, or external API calls during built-in analysis.
+- **Node.js support**: `node_modules`, npm/pnpm/Yarn caches.
+- **Duplicate detection**: SHA-256 content hashing across scanned roots.
+- **Parallel scanning**: analyzers run concurrently via `ThreadPoolExecutor`.
+- **Watch mode**: periodic re-scan with delta reporting (`--once`/`--json` included).
+- **HTML treemap report**: D3.js visualization with risk/category breakdowns and insights.
+- **Glob excludes**: fnmatch patterns via config, `--exclude`, and `--exclude-glob`.
+- **Toolchain caches**: Go modules, Rust cargo, .NET NuGet, JetBrains.
 
 ---
 

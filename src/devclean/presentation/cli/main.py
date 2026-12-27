@@ -220,6 +220,25 @@ def _emit_cleanup_result(
     raise typer.Exit(code=ExitCode.SUCCESS)
 
 
+def _actions_within_root(actions: list[Any], root: Path) -> list[Any]:
+    """Keep only actions whose paths all resolve inside ``root``.
+
+    Global analyzers (pip/Chrome/JetBrains caches) report items outside a
+    user-specified scan root. Those are still listed in the preview, but the
+    executor must refuse them; filtering here keeps the plan executable.
+    """
+    resolved_root = root.resolve()
+    kept: list[Any] = []
+    for action in actions:
+        paths = action.decision.recommendation.files_affected
+        try:
+            if all(p.resolve().is_relative_to(resolved_root) for p in paths):
+                kept.append(action)
+        except (OSError, ValueError):
+            continue
+    return kept
+
+
 def _execute_selected_actions(
     path: Path,
     plan: CleanupPlan,
@@ -227,10 +246,17 @@ def _execute_selected_actions(
     assume_yes: bool = False,
 ) -> None:
     if assume_yes:
-        selected_actions = list(plan.actions)
+        selected_actions = _actions_within_root(list(plan.actions), path)
+        if not selected_actions:
+            presenter.console.print("[yellow]No cleanup actions fall inside the scanned path.[/yellow]")
+            return
     else:
         selected_actions = presenter.prompt_interactive_selection(plan.actions)
         if not selected_actions:
+            return
+        selected_actions = _actions_within_root(selected_actions, path)
+        if not selected_actions:
+            presenter.console.print("[yellow]Selected actions fall outside the scanned path and were skipped.[/yellow]")
             return
         if not presenter.prompt_confirmation(plan, selected_actions):
             return

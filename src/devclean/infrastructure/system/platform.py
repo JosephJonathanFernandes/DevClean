@@ -28,11 +28,15 @@ def is_admin() -> bool:
             return bool(getuid() == 0)
     except AttributeError:
         pass
-    # Windows: check via ctypes
+    # Windows: check via ctypes (windll exists only on Windows; getattr keeps
+    # this type-checkable on Linux/macOS CI runners).
     try:
         import ctypes
 
-        return bool(ctypes.windll.shell32.IsUserAnAdmin() != 0)
+        windll = getattr(ctypes, "windll", None)
+        if windll is None:
+            return False
+        return bool(windll.shell32.IsUserAnAdmin() != 0)
     except (AttributeError, OSError):
         return False
 

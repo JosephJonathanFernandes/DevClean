@@ -594,3 +594,45 @@ def test_execute_selected_actions_yes_with_empty_plan(tmp_path: Path, monkeypatc
     monkeypatch.setattr(main, "CleanupExecutor", lambda **kwargs: pytest.fail("executed"))
 
     main._execute_selected_actions(tmp_path, plan, "balanced", assume_yes=True)
+
+
+def test_actions_within_root_filters_outside_paths(tmp_path: Path):
+    inside = _item_path(tmp_path, "inside", Category.PYTHON_CACHE)
+    outside = _item_path(tmp_path.parent, "outside", Category.PYTHON_CACHE)
+    inside_action = _fake_action(inside)
+    outside_action = _fake_action(outside)
+
+    kept = main._actions_within_root([inside_action, outside_action], tmp_path)
+
+    assert kept == [inside_action]
+
+
+def test_execute_selected_actions_yes_skips_outside_actions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    plan = _plan(tmp_path)
+    monkeypatch.setattr(main, "CleanupExecutor", FakeExecutor)
+    monkeypatch.setattr(main.presenter, "show_execution_results", lambda **kwargs: None)
+
+    main._execute_selected_actions(tmp_path, plan, "balanced", assume_yes=True)
+
+    plan_arg, _, _ = FakeExecutor.instances[-1].calls[0]
+    assert all(a.decision.item.path.resolve().is_relative_to(tmp_path.resolve()) for a in plan_arg.actions)
+
+
+def _item_path(base: Path, name: str, category: Category) -> Path:
+    return base / name
+
+
+def _fake_action(path: Path):
+    from types import SimpleNamespace
+
+    item = AuditItem(
+        path=path,
+        size_bytes=10,
+        category=Category.PYTHON_CACHE,
+        risk_level=RiskLevel.SAFE,
+        description="fake",
+        confidence=ConfidenceLevel.VERIFIED,
+    )
+    rec = SimpleNamespace(files_affected=(path,))
+    decision = SimpleNamespace(item=item, recommendation=rec)
+    return SimpleNamespace(decision=decision)

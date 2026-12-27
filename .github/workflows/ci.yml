@@ -58,6 +58,30 @@ jobs:
         path: coverage.xml
         retention-days: 7
 
+    - name: Publish coverage badge
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.13'
+      # Generates coverage.json in the gist the README badge points at.
+      # REQUIRES: a gist owned by the repo owner with gist scope for GITHUB_TOKEN,
+      # or set COVERAGE_GIST_ID/secret; see scripts/update_coverage_badge.py.
+      continue-on-error: true
+      env:
+        GIST_ID: ${{ vars.COVERAGE_GIST_ID }}
+        GH_TOKEN: ${{ secrets.COVERAGE_BADGE_TOKEN || github.token }}
+      run: |
+        python - <<'PY'
+        import json, os, xml.etree.ElementTree as ET
+        root = ET.parse("coverage.xml").getroot()
+        pct = float(root.get("line-rate", 0)) * 100
+        color = "brightgreen" if pct >= 80 else ("yellowgreen" if pct >= 60 else "red")
+        badge = {"schemaVersion": 1, "label": "coverage", "message": f"{pct:.0f}%", "color": color}
+        with open("coverage.json", "w", encoding="utf-8") as fh:
+            json.dump(badge, fh)
+        print(f"coverage badge: {pct:.0f}%")
+        PY
+        if [ -n "$GIST_ID" ]; then
+          gh api -X PATCH "gists/$GIST_ID" -f files="coverage.json"="$(cat coverage.json)" || true
+        fi
+
   publish:
     name: Publish to PyPI and create GitHub release
     needs: test
