@@ -13,7 +13,7 @@ It helps you discover gigabytes of forgotten artifacts—like massive Python vir
 
 ![DevClean Demo](https://raw.githubusercontent.com/JosephJonathanFernandes/DevClean/main/docs/assets/demo.gif)
 
-*Sample data captured against an isolated synthetic test fixture (no real user paths).*
+*Sample data captured against an isolated synthetic test fixture (no real user paths). [Watch/download MP4](https://github.com/JosephJonathanFernandes/DevClean/raw/main/docs/assets/demo.mp4).*
 
 ## Installation
 
