@@ -17,7 +17,9 @@ class DirectorySizeCache:
 
     def _mtime(self, path: Path) -> float | None:
         try:
-            return path.stat().st_mtime
+            st = path.stat()
+            # Include size so a same-tick rewrite still invalidates the cache.
+            return st.st_mtime + st.st_size / 1e18
         except OSError:
             # Path does not exist or is inaccessible; nothing to cache.
             return None
