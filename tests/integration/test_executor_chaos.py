@@ -1,5 +1,8 @@
+import sys
 import uuid
 from pathlib import Path
+
+import pytest
 
 from devclean.domain.entities.audit_item import AuditItem
 from devclean.domain.entities.cleanup_decision import CleanupDecision
@@ -38,6 +41,7 @@ def create_action(path: Path) -> CleanupAction:
     return CleanupAction(id=uuid.uuid4(), decision=rec, requires_confirmation=False)
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="POSIX allows deleting open files; locks are Windows-specific")
 def test_executor_handles_file_locks(tmp_path: Path):
     executor = CleanupExecutor(allowed_roots=(tmp_path,))
 
@@ -59,6 +63,7 @@ def test_executor_handles_file_locks(tmp_path: Path):
     assert "Permission denied" in report.results[0].error or "OS error" in report.results[0].error
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="POSIX allows deleting open files; locks are Windows-specific")
 def test_executor_partial_failures(tmp_path: Path):
     executor = CleanupExecutor(allowed_roots=(tmp_path,))
 

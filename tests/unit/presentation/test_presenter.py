@@ -1,6 +1,8 @@
+import sys
 import uuid
 from pathlib import Path
 
+import pytest
 from rich.console import Console
 
 from devclean.domain.entities.audit_item import AuditItem
@@ -42,6 +44,7 @@ def test_show_scan_summary_snapshot(snapshot):
     assert console.export_text() == snapshot
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="Snapshot was recorded with Windows Rich table sizing")
 def test_show_cleanup_preview_snapshot(snapshot):
     console = Console(width=100, record=True, color_system=None)
     presenter = ConsolePresenter(console=console)

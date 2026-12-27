@@ -49,7 +49,10 @@ def test_path_resolver_windows_env_fallbacks(monkeypatch):
 def test_path_resolver_expand_env_vars(monkeypatch):
     monkeypatch.setenv("DEVCLEAN_TEST_VAR", "expanded")
     resolver = DefaultPathResolver()
-    assert resolver.expand_env_vars("%DEVCLEAN_TEST_VAR%/x") == Path("expanded") / "x"
+    if os.name == "nt":
+        assert resolver.expand_env_vars("%DEVCLEAN_TEST_VAR%/x") == Path("expanded") / "x"
+    else:
+        assert resolver.expand_env_vars("$DEVCLEAN_TEST_VAR/x") == Path("expanded") / "x"
 
 
 def test_filesystem_service(tmp_path):
