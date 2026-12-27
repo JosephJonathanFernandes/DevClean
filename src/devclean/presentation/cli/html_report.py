@@ -449,7 +449,7 @@ class HTMLReportGenerator:
                 const tile = svg.selectAll("g")
                     .data(leaves)
                     .join("g")
-                    .attr("transform", d => `{{${{d.x0}},${{d.y0}}}}`);
+                    .attr("transform", d => `translate(${{d.x0}},${{d.y0}})`);
 
                 tile.append("rect")
                     .attr("id", d => d.data.name.replace(/[^a-zA-Z0-9]/g, "_"))

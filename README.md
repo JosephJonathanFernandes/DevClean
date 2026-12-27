@@ -11,6 +11,8 @@
 
 It helps you discover gigabytes of forgotten artifacts—like massive Python virtual environments, unreferenced Docker images, or stale `node_modules`—and offers explainable, safe recommendations on what to clean up.
 
+![DevClean Demo](docs/assets/demo.gif)
+
 ## Installation
 
 ```bash
@@ -85,6 +87,17 @@ DevClean is designed for environments where a wrong deletion could ruin a develo
 | **WSL** | distro virtual disks |
 | **Duplicate** | Identical files (SHA-256 content hash) |
 | **Toolchain** | Go module cache, Rust cargo, .NET NuGet, JetBrains caches |
+
+## Screenshots
+
+### Scan Summary
+![DevClean Scan Summary](docs/assets/scan-summary.png)
+
+### Cleanup Preview & Safety Guarantee
+![DevClean Cleanup Preview](docs/assets/cleanup-preview.png)
+
+### Interactive HTML Treemap Report
+![DevClean HTML Treemap Report](docs/assets/html-report.png)
 
 ## Usage Workflows
 
