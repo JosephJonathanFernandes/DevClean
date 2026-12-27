@@ -1,7 +1,6 @@
 # DevClean
 
 [![CI](https://github.com/JosephJonathanFernandes/DevClean/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephJonathanFernandes/DevClean/actions)
-[![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/JosephJonathanFernandes/raw/coverage.json)](https://github.com/JosephJonathanFernandes/DevClean/actions)
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/JosephJonathanFernandes/DevClean)](https://github.com/JosephJonathanFernandes/DevClean/releases)
@@ -11,6 +10,18 @@
 **DevClean** is an intelligent, filesystem-first storage auditor and transactional cleanup engine for developer workstations.
 
 It helps you discover gigabytes of forgotten artifacts—like massive Python virtual environments, unreferenced Docker images, or stale `node_modules`—and offers explainable, safe recommendations on what to clean up.
+
+## Installation
+
+```bash
+# Install the latest release wheel with pipx
+pipx install https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.1.1/devclean_cli-1.1.1-py3-none-any.whl
+
+# Or install directly from GitHub
+pipx install git+https://github.com/JosephJonathanFernandes/DevClean.git
+
+devclean --help
+```
 
 ## Architecture
 
@@ -43,12 +54,14 @@ DevClean is designed for environments where a wrong deletion could ruin a develo
 
 ---
 
-## Features at a glance
+## Features
 
-- **Filesystem-first**: context-aware, deterministic, read-only inspection (no third-party CLIs during scans).
+- **Filesystem-first**: deterministic, read-only inspection without relying on third-party CLIs during scans.
 - **Explainable recommendations**: every finding carries its reason, risk level, and rollback strategy.
 - **Transactional cleanup**: immutable plans preview exact bytes before anything is deleted.
-- **Plugin architecture**: analyzers load via standard Python `entry_points`; failures are isolated per analyzer.
+- **Plugin system**: analyzers load via standard Python `importlib.metadata.entry_points`; failures are isolated per analyzer.
+- **Event-driven progress**: zero UI polling; CLI components react asynchronously to backend lifecycle events.
+- **Machine-readable**: emits schemas natively (`--json`, `--ndjson`) for CI/CD automation and `devclean diff` support.
 - **Dry-run by default**: `scan` never mutates the filesystem; cleanup requires explicit confirmation or `--yes`.
 - **Audit history**: local JSON log of every cleanup transaction.
 - **Cross-platform**: Windows, macOS, and Linux with OS-appropriate path resolution.
@@ -56,27 +69,11 @@ DevClean is designed for environments where a wrong deletion could ruin a develo
 - **Zero telemetry**: no analytics, tracking, or external API calls during built-in analysis.
 - **Node.js support**: `node_modules`, npm/pnpm/Yarn caches.
 - **Duplicate detection**: SHA-256 content hashing across scanned roots.
-- **Parallel scanning**: analyzers run concurrently via `ThreadPoolExecutor`.
+- **Parallel scanning**: analyzers run concurrently via `ThreadPoolExecutor` for faster scans on multi-core machines.
 - **Watch mode**: periodic re-scan with delta reporting (`--once`/`--json` included).
-- **HTML treemap report**: D3.js visualization with risk/category breakdowns and insights.
-- **Glob excludes**: fnmatch patterns via config, `--exclude`, and `--exclude-glob`.
+- **HTML treemap report**: interactive D3.js visualization with risk/category breakdowns and insights.
+- **Glob excludes**: fnmatch patterns via config, `--exclude`, and `--exclude-glob` (`*.log`, `temp/*`, etc.).
 - **Toolchain caches**: Go modules, Rust cargo, .NET NuGet, JetBrains.
-
----
-
-## Features
-- **Filesystem-First**: Deterministic, read-only file inspections without relying on third-party CLIs.
-- **Event-Driven Progress**: Zero UI polling; CLI components react asynchronously to backend lifecycle events.
-- **Plugin System**: Analyzers are independently discoverable and load via `importlib.metadata.entry_points`. Isolated failures do not crash the engine.
-- **Machine-Readable**: Emits schemas natively (`--json`, `--ndjson`) for CI/CD automation and `devclean diff` support.
-- **Cross-Platform**: Native support for Windows, macOS, and Linux with OS-appropriate path resolution.
-- **Parallel Scanning**: Analyzers run concurrently via `ThreadPoolExecutor` for faster scans on multi-core machines.
-- **Duplicate File Detection**: SHA-256 content hashing finds identical files across the scanned roots.
-- **Safe Rollback**: Deleted items are moved to a trash folder (`~/.devclean/trash/`) and can be restored with `devclean undo`.
-- **Watch Mode**: Periodically re-scan and report changes in reclaimable space with delta reporting.
-- **HTML Treemap Report**: Interactive D3.js treemap visualization with risk-level filtering.
-- **Glob Exclude Patterns**: Flexible file exclusion via glob patterns (`*.log`, `temp/*`, etc.).
-- **Zero Telemetry**: No analytics, no tracking, and no external API calls during built-in analysis.
 
 ## Supported Analyzers
 | Analyzer | Detects |
@@ -184,18 +181,18 @@ devclean history --limit 5
 
 ```bash
 # Setup
-poetry install
+python -m pip install -e ".[dev]"
 
 # Formatting and Type-checking
-ruff check .
-ruff format .
-mypy src
+ruff check src/ tests/
+ruff format --check src/ tests/
+mypy src/
 
 # Architecture Enforcement
 lint-imports
 
 # Testing
-pytest tests -vv
+pytest
 ```
 
 ## License

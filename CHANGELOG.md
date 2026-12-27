@@ -4,6 +4,19 @@ All notable changes to DevClean will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-27
+
+### Fixed
+- Fixed `pyproject.toml` repository and issues URLs to match the renamed `DevClean` repository.
+- Fixed GitHub Release workflow (`gh release create` asset arguments and `contents: write` permissions) and made PyPI publishing optional when `PYPI_API_TOKEN` is unset.
+- Removed duplicate `publish` job and unconfigured coverage-badge gist step from `ci.yml`.
+
+### Removed
+- Removed tracked `sample_report.html` containing local Windows paths.
+
+### Changed
+- Added `pipx` installation instructions, removed broken coverage badge, deduplicated Features section, and aligned Development setup commands (`pip install -e ".[dev]"`) in `README.md`.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

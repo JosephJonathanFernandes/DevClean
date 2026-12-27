@@ -8,6 +8,8 @@ jobs:
   release:
     name: Build, publish to PyPI, and create GitHub release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
     - uses: actions/checkout@v4
       with:
@@ -28,6 +30,9 @@ jobs:
         python -m build
 
     - name: Publish to PyPI
+      env:
+        PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      if: env.PYPI_API_TOKEN != ''
       uses: pypa/gh-action-pypi-publish@release/v1
       with:
         user: __token__
@@ -35,9 +40,17 @@ jobs:
 
     - name: Generate release notes (changelog diff)
       run: |
+        VERSION="${GITHUB_REF_NAME#v}"
+        WHEEL_URL="https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/devclean_cli-${VERSION}-py3-none-any.whl"
         PREVIOUS_TAG="$(git tag --sort=-version:refname --list 'v*' | grep -vx "${GITHUB_REF_NAME}" | head -n 1 || true)"
         {
           echo "# DevClean ${GITHUB_REF_NAME}"
+          echo ""
+          echo "## Install"
+          echo ""
+          echo '```bash'
+          echo "pipx install ${WHEEL_URL}"
+          echo '```'
           echo ""
           if [ -z "$PREVIOUS_TAG" ]; then
             echo "## Changes"
@@ -52,7 +65,6 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh release create "${GITHUB_REF_NAME}" \
-          --title "${GITHUB_REF_NAME}" \
-          --notes-file release_notes.md \
-          --dist-files dist/*
+        gh release create "${GITHUB_REF_NAME}" dist/* \
+          --title "DevClean ${GITHUB_REF_NAME}" \
+          --notes-file release_notes.md

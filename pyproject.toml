@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devclean-cli"
-version = "1.1.0"
+version = "1.1.1"
 description = "An intelligent storage auditor for developer machines."
 authors = [{ name = "Joseph Jonathan Fernandes" }]
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -34,8 +34,8 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/JosephJonathanFernandes/DevClean-Intelligent-Storage-Auditor-for-Developer-Machines"
-Issues = "https://github.com/JosephJonathanFernandes/DevClean-Intelligent-Storage-Auditor-for-Developer-Machines/issues"
+Repository = "https://github.com/JosephJonathanFernandes/DevClean"
+Issues = "https://github.com/JosephJonathanFernandes/DevClean/issues"
 
 [project.scripts]
 devclean = "devclean.presentation.cli.main:app"
