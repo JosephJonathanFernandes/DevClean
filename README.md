@@ -17,18 +17,33 @@ It helps you discover gigabytes of forgotten artifacts—like massive Python vir
 
 ## Installation
 
+### Python (recommended)
 ```bash
-# Recommended: isolated CLI install via pipx
+# Isolated CLI install via pipx
 pipx install devclean-cli
 
 # Or run without installing via uv
 uvx --from devclean-cli devclean scan
 
-# Or install from the GitHub release wheel
-pipx install https://github.com/JosephJonathanFernandes/DevClean/releases/download/v1.1.3/devclean_cli-1.1.3-py3-none-any.whl
+# Or install with pip
+pip install devclean-cli
 
 devclean --help
 ```
+
+### Homebrew (macOS / Linux)
+```bash
+brew install JosephJonathanFernandes/tap/devclean
+```
+
+### Scoop (Windows)
+```bash
+scoop bucket add devclean https://github.com/JosephJonathanFernandes/scoop-bucket
+scoop install devclean
+```
+
+### Standalone Binaries (no Python required)
+Download prebuilt executables for Windows (`win-x64`), macOS (`macos-arm64`), and Linux (`linux-x64`) plus `SHA256SUMS.txt` from [GitHub Releases](https://github.com/JosephJonathanFernandes/DevClean/releases/tag/v1.2.0).
 
 ## Architecture
 

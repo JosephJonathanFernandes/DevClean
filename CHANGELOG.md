@@ -4,6 +4,15 @@ All notable changes to DevClean will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-27
+
+### Added
+- Standalone single-file binaries for Windows (`win-x64`), macOS (`macos-arm64`), and Linux (`linux-x64`) built with PyInstaller and attached to GitHub Releases alongside `SHA256SUMS.txt`.
+- Multi-channel package manager support: Homebrew tap (`JosephJonathanFernandes/homebrew-tap`), Scoop bucket (`JosephJonathanFernandes/scoop-bucket`), and updated Winget/Chocolatey manifests.
+
+### Changed
+- Expanded README installation instructions to include Homebrew, Scoop, and standalone binary downloads alongside `pipx`, `uvx`, and `pip`.
+
 ## [1.1.3] - 2026-12-27
 
 ### Changed

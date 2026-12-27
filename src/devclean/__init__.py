@@ -32,7 +32,7 @@ from devclean.infrastructure import CleanupExecutor
 from devclean.infrastructure.system.platform import detect_platform
 from devclean.infrastructure.system.services import DefaultPlatformServices
 
-__version__ = "1.1.3"
+__version__ = "1.2.0"
 
 __all__ = [
     "ScanSettings",
