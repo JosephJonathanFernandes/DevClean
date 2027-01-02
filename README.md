@@ -6,6 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/JosephJonathanFernandes/DevClean)](https://github.com/JosephJonathanFernandes/DevClean/releases)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![MyPy](https://img.shields.io/badge/mypy-checked-blue)](http://mypy-lang.org/)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/JosephJonathanFernandes/DevClean)
 
 **DevClean** is an intelligent, filesystem-first storage auditor and transactional cleanup engine for developer workstations.
 
@@ -14,6 +15,14 @@ It helps you discover gigabytes of forgotten artifacts—like massive Python vir
 ![DevClean Demo](https://raw.githubusercontent.com/JosephJonathanFernandes/DevClean/main/docs/assets/demo.gif)
 
 *Sample data captured against an isolated synthetic test fixture (no real user paths). [Watch/download MP4](https://github.com/JosephJonathanFernandes/DevClean/raw/main/docs/assets/demo.mp4).*
+
+## Engineering Highlights
+
+- **Unidirectional Hexagonal Architecture**: Strict 4-layer separation (`presentation` → `infrastructure` → `application` → `domain`) enforced in CI via `import-linter`.
+- **Event-Driven & Concurrent**: Analyzers run concurrently via `ThreadPoolExecutor` and emit lifecycle events for zero-polling CLI progress.
+- **Transactional Safety**: Immutable `CleanupPlan` previews, dry-run by default, and `~/.devclean/trash/` rollback (`devclean undo`).
+- **Production-Grade Quality**: Strict `mypy` type checking, `ruff` linting/formatting, property-based tests (Hypothesis), snapshot tests, and a 3-OS × 4-Python-version CI matrix.
+- **Zero-Telemetry Privacy**: Strictly read-only, filesystem-first scanning without shelling out to external CLIs or making network calls.
 
 ## Installation
 
@@ -209,6 +218,9 @@ devclean history --limit 5
 ```
 
 ## Documentation
+- [Contributing Guide](https://github.com/JosephJonathanFernandes/DevClean/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/JosephJonathanFernandes/DevClean/blob/main/CHANGELOG.md)
+- [Architecture Decision Records (ADRs)](https://github.com/JosephJonathanFernandes/DevClean/tree/main/docs/ADR)
 - [Security Policy](https://github.com/JosephJonathanFernandes/DevClean/blob/main/SECURITY.md)
 - [API Stability Guarantees](https://github.com/JosephJonathanFernandes/DevClean/blob/main/docs/api_stability.md)
 - [Performance Benchmarks](https://github.com/JosephJonathanFernandes/DevClean/blob/main/docs/performance.md)
